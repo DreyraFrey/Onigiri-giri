@@ -121,7 +121,7 @@
       ],
       kanji: [
         { c: '人', r: 'hito' }, { c: '一', r: 'ichi' }, { c: '二', r: 'ni' }, { c: '三', r: 'san' },
-        { c: '四', r: 'shi' }, { c: '五', r: 'go' }, { c: '六', r: 'roku' }, { c: '七', r: 'shichi' },
+        { c: '四', r: 'shi', alts: ['yon'] }, { c: '五', r: 'go' }, { c: '六', r: 'roku' }, { c: '七', r: 'shichi' },
         { c: '八', r: 'hachi' }, { c: '九', r: 'kyuu' }, { c: '十', r: 'juu' }, { c: '日', r: 'hi' },
         { c: '月', r: 'tsuki' }, { c: '火', r: 'hi' }, { c: '水', r: 'mizu' }, { c: '木', r: 'ki' },
         { c: '金', r: 'kin' }, { c: '土', r: 'tsuchi' }, { c: '山', r: 'yama' }, { c: '川', r: 'kawa' }
@@ -150,7 +150,8 @@
       const val = input.value.trim().toLowerCase();
       const feedback = document.getElementById('feedback');
       
-      if (val === current.r) {
+      const accepted = [current.r, ...(current.alts || [])];
+      if (accepted.includes(val)) {
         input.className = 'typing-input correct';
         feedback.textContent = 'Correct!';
         if (window.ogXP) { 
