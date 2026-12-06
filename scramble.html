@@ -118,7 +118,7 @@
       return a;
     }
 
-    function next() {
+    function next() { checked = false;
       current = sentences[Math.floor(Math.random() * sentences.length)];
       selected = [];
       document.getElementById('meaning').textContent = current.en;
@@ -159,7 +159,10 @@
       next();
     }
 
+    let checked = false;
     function check() {
+      if (checked) return;
+      checked = true;
       const feedback = document.getElementById('feedback');
       const isCorrect = selected.join('') === current.jp.join('');
       
