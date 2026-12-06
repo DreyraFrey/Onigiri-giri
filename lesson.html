@@ -147,12 +147,12 @@
         progress.style.width = '100%';
         const totalItems = questions.length + currentLesson.items.length;
         const totalCorrect = correct + typingCorrect;
-        const pct = Math.round((totalCorrect / totalItems) * 100);
+        const pct = Math.min(100, Math.round((totalCorrect / totalItems) * 100));
         const passed = pct >= 90;
         let html = '<div class="result">';
         html += '<img src="' + (passed ? 'mascot-bow.png' : 'mascot-determined.png') + '" alt="" style="width:80px;margin:0.5rem 0;">';
         html += '<h2>' + (passed ? 'Passed!' : 'Not yet') + '</h2>';
-        html += '<p>' + pct + '% (' + correct + '/' + questions.length + ')</p>';
+        html += '<p>' + pct + '% (' + totalCorrect + '/' + totalItems + ')</p>';
         html += '<div class="btn-row">';
         if (passed) {
           html += '<button class="btn btn-primary" onclick="goToNext()">Continue</button>';
